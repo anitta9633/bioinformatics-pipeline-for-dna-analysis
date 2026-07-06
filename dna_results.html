@@ -1,0 +1,92 @@
+{% include 'admin_header.html' %}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <!-- Status Header -->
+        <div class="col-12">
+            <div class="bg-secondary rounded p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0">Analysis Results: {{ analysis.id }}</h5>
+                    <span class="badge {% if analysis.status == 'Completed' %}bg-success{% elif analysis.status == 'Running' %}bg-warning{% else %}bg-danger{% endif %}">
+                        {{ analysis.status }}
+                    </span>
+                </div>
+                <p class="mt-2">Patient: {{ analysis.user.name }} | Date: {{ analysis.date }}</p>
+            </div>
+        </div>
+
+        {% if analysis.status == 'Completed' %}
+        <!-- Pathogenicity Report -->
+        <div class="col-sm-12 col-md-6">
+            <div class="bg-secondary rounded h-100 p-4">
+                <h6 class="mb-4 text-primary"><i class="fa fa-skull-crossbones me-2"></i>Pathogenicity Assessment</h6>
+                <div class="bg-dark p-3 rounded" style="font-family: monospace; white-space: pre-wrap; font-size: 0.9rem; color: #fff;">{{ analysis.pathogenicity_report }}</div>
+            </div>
+        </div>
+
+        <!-- Annotation Report -->
+        <div class="col-sm-12 col-md-6">
+            <div class="bg-secondary rounded h-100 p-4">
+                <h6 class="mb-4 text-primary"><i class="fa fa-book me-2"></i>Functional Annotation</h6>
+                <div class="bg-dark p-3 rounded" style="font-family: monospace; white-space: pre-wrap; font-size: 0.9rem; color: #fff;">{{ analysis.annotation_report }}</div>
+            </div>
+        </div>
+
+        <!-- Quality Metrics -->
+        <div class="col-sm-12">
+            <div class="bg-secondary rounded p-4">
+                <h6 class="mb-4 text-primary"><i class="fa fa-microscope me-2"></i>Sequence Quality Report (FastQC)</h6>
+                <div class="bg-dark p-3 rounded" style="font-family: monospace; white-space: pre-wrap; font-size: 0.9rem; color: #fff;">{{ analysis.fastqc_report }}</div>
+            </div>
+        </div>
+
+        <!-- Downloadable Files -->
+        <div class="col-12">
+            <div class="bg-secondary rounded p-4">
+                <h6 class="mb-4">Generated Files</h6>
+                <div class="row g-4">
+                    {% if analysis.alignment_file %}
+                    <div class="col-md-4">
+                        <a href="{{ analysis.alignment_file.url }}" class="btn btn-outline-primary w-100">
+                            <i class="fa fa-file-download me-2"></i>Alignment (FASTA)
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% if analysis.gene_prediction_file %}
+                    <div class="col-md-4">
+                        <a href="{{ analysis.gene_prediction_file.url }}" class="btn btn-outline-primary w-100">
+                            <i class="fa fa-file-download me-2"></i>Predicted Genes (FAA)
+                        </a>
+                    </div>
+                    {% endif %}
+                    {% if analysis.blast_output_file %}
+                    <div class="col-md-4">
+                        <a href="{{ analysis.blast_output_file.url }}" class="btn btn-outline-primary w-100">
+                            <i class="fa fa-file-download me-2"></i>BLAST Results (TSV)
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% elif analysis.status == 'Failed' %}
+        <div class="col-12">
+            <div class="bg-secondary rounded p-4 text-center">
+                <h4 class="text-danger">Pipeline Analysis Failed</h4>
+                <p>Error Details: {{ analysis.fastqc_report }}</p>
+                <a href="{% url 'upload_dna' %}" class="btn btn-primary">Try Again</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+            <h4 class="mt-3">Analysis in progress...</h4>
+            <p>Please refresh the page in a few moments.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% include 'admin_footer.html' %}

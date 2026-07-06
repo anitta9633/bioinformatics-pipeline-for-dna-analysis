@@ -1,0 +1,172 @@
+{% include 'public_header.html' %}
+
+<div style="height: 100px"></div>
+
+<form method="post">
+    {% csrf_token %}
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7fc;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 50px;
+        background: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar h2 {
+        margin: 0;
+    }
+
+    .nav-links a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: black;
+    }
+
+    .login-btn {
+        background: #ff5a5f;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 5px;
+    }
+
+    /* LOGIN BOX */
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+    }
+
+    .login-box {
+        width: 350px;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        border: 1px solid #e5e7eb;
+    }
+
+    .login-box h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    .input-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 5px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .input-group input:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 5px rgba(59,130,246,0.3);
+    }
+
+    .login-submit {
+        width: 100%;
+        padding: 10px;
+        background: #ff5a5f;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-submit:hover {
+        background: #e04848;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+{#<div class="navbar">#}
+{#    <h2>Mediplus</h2>#}
+{#    <div class="nav-links">#}
+{#        <a href="#">Home</a>#}
+{#        <a href="#">About</a>#}
+{#        <a href="#" class="login-btn">Login</a>#}
+{#    </div>#}
+{#</div>#}
+
+<!-- LOGIN BOX -->
+<div class="login-container">
+    <div class="login-box">
+        <h2>Login</h2>
+        {% if not request.session.show_otp %}
+        <form method="post">
+            <input type="hidden" name="action" value="login">
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit" class="login-submit">Send OTP</button>
+        </form>
+        {% endif %}
+
+        {% if request.session.show_otp %}
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="verify">
+
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+
+            <button type="submit">Verify & Login</button>
+        </form>
+            <form method="POST" style="margin-top:10px;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="back">
+            <button type="submit">Back to Login</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
+
+    <br><br>
+
+
+</form>
+
+{% include 'public_footer.html' %}

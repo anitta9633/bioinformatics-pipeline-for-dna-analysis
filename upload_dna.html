@@ -1,0 +1,30 @@
+{% include 'admin_header.html' %}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4 justify-content-center">
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-secondary rounded h-100 p-4">
+                <h6 class="mb-4">Upload DNA Sequence for Analysis</h6>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                {% if user_obj %}
+                    <h5 class="mb-4 text-primary">Patient: {{ user_obj.name }}</h5>
+                    <!-- The user object is handled in the view from the URL parameter -->
+                {% else %}
+                    <div class="mb-3">
+                        <label for="id_user" class="form-label">Select Patient/User</label>
+                        {{ form.user }}
+                    </div>
+                {% endif %}
+                    <div class="mb-3">
+                        <label for="id_upload_file" class="form-label">DNA Sequence File (FASTA/FASTQ)</label>
+                        {{ form.upload_file }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Start Pipeline Analysis</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'admin_footer.html' %}

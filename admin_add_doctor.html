@@ -1,0 +1,79 @@
+{#{% include 'admin_header.html' %}#}
+{##}
+{#<h2>Add Doctor</h2>#}
+{##}
+{#<br>#}
+{##}
+{#<!-- ✅ Django Messages -->#}
+{#<div class="msg">#}
+{#    {% if messages %}#}
+{#        {% for message in messages %}#}
+{#            <p class="{{ message.tags }}">{{ message }}</p>#}
+{#        {% endfor %}#}
+{#    {% endif %}#}
+{#</div>#}
+{#<form method="POST" enctype="multipart/form-data">w#}
+{#    {% csrf_token %}#}
+{##}
+{#    <label>Username:</label>#}
+{#    <input type="text" name="username" required><br><br>#}
+{##}
+{#    <label>Doctor Name:</label>#}
+{#    <input type="text" name="doctor_name" required><br><br>#}
+{##}
+{#    <label>Password:</label>#}
+{#    <input type="password" name="password" required><br><br>#}
+{##}
+{#    <label>Email:</label>#}
+{#    <input type="email" name="email" required><br><br>#}
+{##}
+{#    <label>Phone:</label>#}
+{#    <input type="text" name="phone" required><br><br>#}
+{##}
+{#    <label>Place:</label>#}
+{#    <input type="text" name="place" required><br><br>#}
+{##}
+{#    <label>Specialization:</label>#}
+{#    <input type="text" name="specialization" required><br><br>#}
+{##}
+{#    <label>Photo:</label>#}
+{#    <input type="file" name="photo" required><br><br>#}
+{##}
+{#    <button type="submit">Register</button>#}
+{#</form>#}
+{##}
+{#<hr>#}
+{##}
+<h2>Doctor List</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Doctor Name</th>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Place</th>
+        <th>Specialization</th>
+        <th>Photo</th>
+    </tr>
+
+    {% for i in doctors %}
+    <tr>
+        <td>{{ i.lab_name }}</td>
+        <td>{{ i.id }}</td>
+        <td>{{ i.email }}</td>
+        <td>{{ i.phone }}</td>
+        <td>{{ i.place }}</td>
+        <td>{{ i.specialization }}</td>
+        <td>
+            {% if i.photo %}
+                <img src="{{ i.photo.url }}" width="100">
+            {% else %}
+                No Image
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% include 'admin_footer.html' %}

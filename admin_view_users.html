@@ -1,0 +1,87 @@
+{% include 'admin_header.html' %}
+<<style>
+    .user-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-family: Arial, sans-serif;
+        background-color: #0b0f19;
+        color: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .user-table th {
+        background-color: #111827;
+        color: #9ca3af;
+        text-transform: uppercase;
+        font-size: 14px;
+        padding: 12px;
+        border-bottom: 2px solid #374151;
+        text-align: left;
+    }
+
+    .user-table td {
+        padding: 12px;
+        border-bottom: 1px solid #374151;
+    }
+
+    .user-table tr:hover {
+        background-color: #1f2937;
+        transition: 0.3s;
+    }
+
+    .user-table td, .user-table th {
+        border-right: 1px solid #374151;
+    }
+
+    .user-table td:last-child,
+    .user-table th:last-child {
+        border-right: none;
+    }
+
+    .action-btn {
+        padding: 6px 12px;
+        background-color: #ef4444;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .action-btn:hover {
+        background-color: #dc2626;
+    }
+</style>
+
+<h2 style="color:white;">USER DETAILS</h2>
+
+<table class="user-table">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Place</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Health Status</th>
+        <th>Action</th>
+    </tr>
+
+
+    {% for i in users %}
+    <tr>
+        <td>{{ i.name }}</td>
+        <td>{{ i.email }}</td>
+        <td>{{ i.phone }}</td>
+        <td>{{ i.place }}</td>
+        <td>{{ i.age }}</td>
+        <td>{{ i.gender}}</td>
+        <td>{{ i.health_status }}</td>
+        <td><a href="/upload_dna?user_id={{ i.id }}" class="btn btn-sm btn-primary">Upload DNA</a></td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% include 'admin_footer.html' %}
